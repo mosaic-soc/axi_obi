@@ -15,6 +15,9 @@ module axi_to_obi #(
   parameter type               obi_a_chan_t = logic,
   /// The R struct of the OBI port
   parameter type               obi_r_chan_t = logic,
+  /// Hide strobe-0 writes - must be turned on when using common cells v2 if OBI and AXI data widths
+  /// are equal
+  parameter bit                HideStrb     = 1'b1,
   /// AXI Address Width
   parameter int unsigned       AxiAddrWidth = ObiCfg.AddrWidth,
   /// AXI Data Width
@@ -143,7 +146,7 @@ module axi_to_obi #(
     .UserWidth   ( AxiUserWidth ),
     .NumBanks    ( NumBanks     ),
     .BufDepth    ( MaxTrans     ),
-    .HideStrb    ( 1'b1         ),
+    .HideStrb    ( HideStrb     ),
     .OutFifoDepth( 2            ),
     .PropagateWUser ( 1'b0      ),
     .RUserExtra    (IdRuserWidth)
@@ -198,7 +201,7 @@ module axi_to_obi #(
     .UserWidth   ( AxiUserWidth ),
     .NumBanks    ( NumBanks     ),
     .BufDepth    ( MaxTrans     ),
-    .HideStrb    ( 1'b1         ),
+    .HideStrb    ( HideStrb     ),
     .OutFifoDepth( 2            ),
     .PropagateWUser(1'b1),
     .RUserExtra    (IdRuserWidth)
